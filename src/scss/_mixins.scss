@@ -1,0 +1,25 @@
+@use 'variables' as *;
+
+@mixin reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@mixin highlight {
+  content: '';
+  background-color: $accent;
+  width: 4px;
+  border-radius: 0 10px 10px 0;
+  margin-right: 20px;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}

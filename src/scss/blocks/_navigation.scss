@@ -1,0 +1,62 @@
+@use '../mixins' as *;
+@use '../variables' as *;
+@use '../fonts';
+
+@include reset;
+
+.navigation {
+  display: flex;
+  background-color: $primary-color;
+  height: 88px;
+  padding: 24px;
+  gap: 10px;
+  border-bottom: 0.5px solid $accent;
+  justify-content: space-between;
+  &__menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  &__menu__burger {
+    justify-content: flex-start;
+  }
+  &__menu--hidden {
+    display: none;
+  }
+  &__menu--repair {
+    justify-content: flex-end;
+  }
+  &__icon {
+    list-style: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1119px) {
+  .navigation {
+    &__menu--hidden {
+      display: flex;
+      justify-content: flex-end;
+      padding: 0 15px;
+    }
+  }
+}
+
+@media (min-width: 1120px) {
+  .navigation {
+    &__menu--repair {
+      z-index: 1;
+    }
+    &__icon--repair,
+    .navigation__icon--check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    &__icon--repair::before {
+      content: 'Оставить заявку';
+    }
+    &__icon--check::before {
+      content: 'Статус ремонта';
+    }
+  }
+}

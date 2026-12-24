@@ -1,0 +1,75 @@
+@use '../mixins' as *;
+@use '../variables' as *;
+@use '../fonts';
+@include reset;
+
+.service {
+  padding: 0 24px;
+  &__title {
+    display: flex;
+    align-items: center;
+    margin-left: -24px;
+  }
+  &__title::before {
+    @include highlight;
+    height: 40px;
+  }
+  &__list {
+    display: flex;
+    gap: 10px;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  &__name {
+    border: 2px solid transparent;
+    padding: 5px;
+    height: 40px;
+    list-style: none;
+    white-space: nowrap;
+  }
+  &__name :hover {
+    border: 2px solid $primary-hover;
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+  &__name a {
+    text-decoration: none;
+    color: $title-text;
+  }
+  &__content {
+    display: grid;
+    grid-auto-rows: auto;
+    gap: 10px;
+  }
+  &__text {
+    margin: 10px;
+  }
+  &__paragraph {
+    font-size: 14px;
+  }
+  &__add {
+    display: flex;
+    padding: 10px;
+    font-weight: 500;
+  }
+  &__photo img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1119px) {
+  .service {
+    &__content {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
+
+@media (min-width: 1120px) {
+  .service {
+    &__content {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}

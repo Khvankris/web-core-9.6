@@ -73,7 +73,7 @@ module.exports = (env, argv) => {
     plugins: [
       // Include html file, styles and scripts will be automatically injected
       new HtmlWebpackPlugin({
-        title: 'Webpack 5 Starter',
+        title: 'WebCore 9.6',
         template: './src/index.html',
         inject: true,
         minify: {

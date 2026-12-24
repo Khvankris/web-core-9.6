@@ -1,0 +1,89 @@
+@use '../mixins' as *;
+@use '../variables' as *;
+@use '../fonts';
+
+@include reset;
+
+.sidebar {
+    display: none;
+  width: 320px;
+  background: $primary-color;
+  box-shadow: 16px 0px 52px #0e185033;
+//   @include flex-column;
+  flex-shrink: 0;
+  padding: 0 24px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 88px;
+  }
+
+  &__icon--right {
+    margin-left: 54px;
+  }
+
+  &__nav {
+    @include flex-column;
+  }
+
+  //   &__heading {
+  //     display: flex;
+  //     align-items: center;
+  //     color: $title-text;
+  //     font-weight: 500;
+  //     margin-left: -24px;
+  //   }
+
+  //   &__heading::before {
+  //     @include highlight;
+  //     height: 32px;
+  //   }
+
+  &__list {
+    @include flex-column;
+  }
+
+  &__item {
+    list-style: none;
+    transition: all 0.2s ease;
+  }
+
+  &__item a {
+    text-decoration: none;
+    color: black;
+  }
+
+  &__item:hover {
+    transform: scale(1.1);
+    transform-origin: left;
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__method {
+    display: flex;
+    gap: 20px;
+  }
+
+  &__mail {
+    font-weight: 500;
+  }
+
+  &__language {
+    font-weight: 500;
+  }
+
+  &__icon {
+    transition: filter 0.5s ease;
+  }
+
+  &__icon:hover {
+    filter: grayscale(100%);
+  }
+}

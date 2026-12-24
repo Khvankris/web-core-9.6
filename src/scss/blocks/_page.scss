@@ -1,14 +1,16 @@
 // Every block file loads the variables it uses: @use is file-scoped
-@use '../variables' as vars;
+@use '../mixins' as *;
+@use '../variables' as *;
+@use '../fonts';
+@use 'navigation';
+@use 'mainpart';
+@use 'footer';
 
-body {
-  padding: 1rem;
-  margin: 0;
-  font-family: Comic, sans-serif;
-  background-color: vars.$background;
-  color: vars.$text;
-}
+@include reset;
 
-h3 {
-  color: vars.$accent;
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  width: 100%;
 }

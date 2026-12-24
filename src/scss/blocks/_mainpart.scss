@@ -1,0 +1,14 @@
+@use '../mixins' as *;
+@use '../variables' as *;
+@use '../fonts';
+@use 'service';
+@use 'brands';
+@use 'devices';
+@use 'prices';
+@include reset;
+
+.mainpart {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}

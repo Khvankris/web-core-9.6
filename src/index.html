@@ -7,7 +7,292 @@
     <title><%= htmlWebpackPlugin.options.title %></title>
   </head>
   <body>
-    <img src="./img/webpack.svg" alt="Логотип Webpack" width="200" />
-    <h3>Добро пожаловать в стартовый шаблон Webpack 5</h3>
+    <div class="sitepage">
+      <!-- Aside -->
+      <aside class="sidebar">
+        <header class="sidebar__header">
+          <div class="sidebar__icon">
+            <a href="#">
+              <img src="./img/burger cancel.svg" alt="burger cancel" />
+            </a>
+          </div>
+          <div class="sidebar__logo">
+            <a href="#">
+              <img src="./img/logo.svg" alt="logo" />
+            </a>
+          </div>
+          <div class="sidebar__icon sidebar__icon--right">
+            <a href="#">
+              <img src="./img/search.svg" alt="search" />
+            </a>
+          </div>
+        </header>
+        <nav class="sidebar__nav">
+          <ul class="sidebar__list">
+            <li class="sidebar__item"
+              ><a href="/service">Ремонт техники</a></li
+            >
+            <li class="sidebar__item"
+              ><a href="/service">Услуги и сервисы</a></li
+            >
+            <li class="sidebar__item">
+              <a href="/clients">Корпоративным клиентам</a>
+            </li>
+            <li class="sidebar__item"
+              ><a href="/sellers">Продавцам техники</a></li
+            >
+            <li class="sidebar__item"><a href="/partners">Партнерам</a></li>
+            <li class="sidebar__item"
+              ><a href="/manufacturer">Производителям</a></li
+            >
+            <li class="sidebar__item">
+              <a href="/centers">Наши сервисные центры</a>
+            </li>
+            <li class="sidebar__item"><a href="/contact">Контакты</a></li>
+          </ul>
+        </nav>
+        <footer class="sidebar__contacts">
+          <div class="sidebar__method">
+            <div class="sidebar__icon">
+              <a href="#">
+                <img src="./img/call.svg" alt="call" />
+              </a>
+            </div>
+            <div class="sidebar__icon">
+              <a href="#">
+                <img src="./img/chat.svg" alt="chat" />
+              </a>
+            </div>
+            <div class="sidebar__icon">
+              <a href="#">
+                <img src="./img/profile.svg" alt="profile" />
+              </a>
+            </div>
+          </div>
+          <h4 class="sidebar__mail">mail@cps.com</h4>
+          <h2 class="sidebar__phone">8 800 890 8900</h2>
+        </footer>
+        <div class="sidebar__language">
+          <span>RU</span>
+          <span>EN</span>
+          <span>CH</span>
+        </div>
+      </aside>
+
+      <!-- Main part -->
+      <div class="page">
+        <!-- Header -->
+        <header class="navigation">
+          <ul class="navigation__menu navigation__menu--burger">
+            <li class="navigation__icon">
+              <a href="#"><img src="./img/burger.svg" alt="dropdown menu" /></a>
+            </li>
+            
+            <li class="navigation__icon">
+              <a href="#"><img src="./img/logo.svg" alt="logo cps" /></a>
+            </li>
+          </ul>
+
+          <ul class="navigation__menu navigation__menu--hidden">
+            <li class="navigation__icon">
+              <a href="#"><img src="./img/call.svg" alt="call" /></a>
+            </li>
+            <li class="navigation__icon">
+              <a href="#"><img src="./img/chat.svg" alt="chat" /></a>
+            </li>
+            <li class="navigation__icon">
+              <a href="#"><img src="./img/profile.svg" alt="profile" /></a>
+            </li>
+          </ul>
+
+          <ul class="navigation__menu navigation__menu--repair">
+            
+            <li class="navigation__icon navigation__icon--repair">
+              <a href="#"><img src="./img/repair.svg" alt="repair" /></a>
+            </li>
+            <li class="navigation__icon navigation__icon--check">
+              <a href="#"><img src="./img/checkstatus.svg" alt="check" /></a>
+            </li>
+          </ul>
+        </header>
+
+        <main class="mainpart">
+          <section class="service">
+            <h1 class="service__title">Услуги и сервисы</h1>
+
+            <ul class="service__list">
+              <li class="service__name">
+                <a href="/brands">Ремонтируемые бренды</a>
+              </li>
+              <li class="service__name">
+                <a href="/devices">Ремонтируемые устройства</a>
+              </li>
+              <li class="service__name"><a href="/price">Цены на услуги</a></li>
+              <li class="service__name">
+                <a href="/address">Адреса сервисных центров</a>
+              </li>
+              <li class="service__name">
+                <a href="/specialprice">Специальные цены</a>
+              </li>
+              <li class="service__name">
+                <a href="/reviews">Отзывы</a>
+              </li>
+            </ul>
+
+            <div class="service__content">
+              <div class="service__text">
+                <p class="service__paragraph">
+                  Мы являемся авторизованным сервисным центром по ремонту
+                  техники Dell. Только у нас вы можете отремонтировать свой
+                  ноутбук Dell с официальной гарантией производителя.
+                  <br /><br />
+                  Мы успешно работаем с 1992 года и заслужили репутацию
+                  надежного партнера, что подтверждает большое количество
+                  постоянных клиентов. Мы гордимся тем, что к нам обращаются по
+                  рекомендациям и, в свою очередь, советуют нас родным и
+                  близким.
+                </p>
+                <div class="service__add">
+                  <img src="./img/expand.svg" alt="expand" /><span
+                    >Читать далее</span
+                  >
+                </div>
+              </div>
+              <div class="service__photo">
+                <img src="./img/picture.png" alt="cps company" />
+              </div>
+            </div>
+          </section>
+
+          <section class="brands">
+            <h4 class="brands__title">РЕМОНТ ТЕХНИКИ РАЗЛИЧНЫХ БРЕНДОВ</h4>
+            <div class="brands__swiper swiper">
+              <div class="brands__wrapper swiper-wrapper">
+                <a href="#" class="brands__slide swiper-slide">
+                  <img src="./img/lenovo.svg" alt="lenovo" />
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+                <a href="#" class="brands__slide swiper-slide">
+                  <img src="./img/samsung.svg" alt="samsung" />
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+                <a href="#" class="brands__slide swiper-slide">
+                  <img src="./img/apple.svg" alt="apple" />
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+                <a href="#" class="brands__slide swiper-slide">
+                  <img src="./img/viewsonic.svg" alt="viewsonic" />
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+                <a href="#" class="brands__slide swiper-slide">
+                  <img src="./img/bosch.svg" alt="bosch" />
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+                <a href="#" class="brands__slide swiper-slide">
+                  <img src="./img/hp.svg" alt="hp" />
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+                <a href="#" class="brands__slide swiper-slide">
+                  <img src="./img/acer.svg" alt="acer" />
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+                <a href="#" class="brands__slide swiper-slide">
+                  <img src="./img/sony.svg" alt="sony" />
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+                <a href="#" class="brands__slide swiper-slide">
+                  <img src="./img/lenovo.svg" alt="lenovo" />
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+                <a href="#" class="brands__slide swiper-slide">
+                  <img src="./img/samsung.svg" alt="samsung" />
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+                <a href="#" class="brands__slide swiper-slide">
+                  <img src="./img/apple.svg" alt="apple" />
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+
+            <div class="brands__button">
+              <img
+                src="./img/expand.svg"
+                alt="expand"
+                class="brands__button-arrow"
+              />
+              <span class="brands__button-text">Показать все</span>
+            </div>
+          </section>
+
+          <section class="devices">
+            <h4 class="devices__title">РЕМОНТ РАЗЛИЧНЫХ ВИДОВ ТЕХНИКИ</h4>
+            <div class="devices__swiper swiper">
+              <div class="devices__wrapper swiper-wrapper">
+                <a href="#" class="devices__slide swiper-slide">
+                  Ремонт ноутбуков
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+                <a href="#" class="devices__slide swiper-slide">
+                  Ремонт планшетов
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+                <a href="#" class="devices__slide swiper-slide">
+                  Ремонт ПК
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+                <a href="#" class="devices__slide swiper-slide">
+                  Ремонт мониторов
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+                <a href="#" class="devices__slide swiper-slide">
+                  Ремонт ноутбуков
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+                <a href="#" class="devices__slide swiper-slide">
+                  Ремонт планшетов
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+
+            <div class="devices__button">
+              <img
+                src="./img/expand.svg"
+                alt="expand"
+                class="devices__button-arrow"
+              />
+              <span class="devices__button-text">Показать все</span>
+            </div>
+          </section>
+
+          <section class="prices">
+            <h4 class="prices__title">ЦЕНЫ НА УСЛУГИ</h4>
+            <div class="prices__swiper swiper">
+              <div class="prices__wrapper swiper-wrapper">
+                <a href="#" class="prices__slide swiper-slide">
+                  Ремонт ноутбуков
+                  <span><img src="./img/go.svg" alt="go" /></span>
+                </a>
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+          <div class="footer__info"
+            >© 2019 CPS Разработано командой Apesong
+          </div>
+          <div class="footer__info">Политика конфиденциальности</div>
+          <div class="footer__info"
+            >Информация, размещенная на данной странице, не является публичной офертой</div
+          >
+        </footer>
+      </div>
+    </div>
   </body>
 </html>

@@ -1,0 +1,116 @@
+@use '../mixins' as *;
+@use '../variables' as *;
+@use '../fonts';
+@include reset;
+
+.brands {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &__title {
+    color: $title-text;
+    font-weight: 400;
+    padding: 16px;
+    background: $heading-bg;
+    border-top: 0.5px solid $accent;
+  }
+  &__swiper {
+    padding: 0 24px;
+    width: 100%;
+    min-height: 154px;
+  }
+  &__wrapper {
+    display: flex;
+  }
+  &__slide {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: $primary-color;
+    height: 72px;
+    min-width: 240px;
+    padding: 15px;
+    border: 1px solid $border-color;
+    border-radius: 6px;
+  }
+  &__button {
+    display: none;
+    align-items: center;
+    padding: 0 16px 34px 16px;
+    gap: 10px;
+    font-weight: 500;
+  }
+}
+.swiper-pagination {
+  padding-bottom: 20px;
+}
+
+@media (min-width: 768px) and (max-width: 1119px) {
+  .brands {
+    &__wrapper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      justify-items: center;
+      align-items: center;
+      gap: 15px;
+    }
+    &__slide {
+      min-width: 0;
+      width: 224px;
+    }
+    &__slide:nth-child(n + 7) {
+      display: none;
+    }
+    &__slide.show {
+      display: flex;
+    }
+    &__button {
+      display: flex;
+    }
+    &__button-arrow {
+      transition: transform 0.2s ease;
+    }
+    &__button-arrow.active {
+      transform: rotate(180deg);
+    }
+  }
+  .swiper-pagination {
+    display: none;
+  }
+}
+
+@media (min-width: 1120px) {
+  .brands {
+    &__wrapper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, auto);
+      justify-items: center;
+      align-items: center;
+      gap: 15px;
+    }
+    &__slide {
+      min-width: 0;
+      width: 240px;
+    }
+    &__slide:nth-child(n + 7) {
+      display: none;
+    }
+    &__slide.show {
+      display: flex;
+    }
+    &__button {
+      display: flex;
+    }
+    &__button-arrow {
+      transition: transform 0.2s ease;
+    }
+    &__button-arrow.active {
+      transform: rotate(180deg);
+    }
+  }
+  .swiper-pagination {
+    display: none;
+  }
+}

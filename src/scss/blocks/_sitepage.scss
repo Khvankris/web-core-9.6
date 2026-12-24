@@ -1,0 +1,14 @@
+@use '../mixins' as *;
+@use '../variables' as *;
+@use '../fonts';
+@use 'sidebar';
+@use 'page';
+
+@include reset;
+
+.sitepage {
+  display: flex;
+  font-family: 'TTLakes';
+  font-weight: 400;
+  background-color: $background;
+}
