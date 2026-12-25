@@ -18,6 +18,7 @@
   }
   &__wrapper {
     display: flex;
+    overflow: auto;
   }
   &__slide {
     display: flex;
@@ -35,9 +36,9 @@
     @include btn-style;
   }
 }
-.swiper-pagination {
-  padding-bottom: 20px;
-}
+// .swiper-pagination {
+//   padding-bottom: 20px;
+// }
 
 @media (min-width: 768px) and (max-width: 1119px) {
   .brands {
@@ -68,9 +69,9 @@
       transform: rotate(180deg);
     }
   }
-  .swiper-pagination {
-    display: none;
-  }
+  // .swiper-pagination {
+  //   display: none;
+  // }
 }
 
 @media (min-width: 1120px) {
@@ -103,7 +104,7 @@
       transform: rotate(180deg);
     }
   }
-  .swiper-pagination {
-    display: none;
-  }
+  // .swiper-pagination {
+  //   display: none;
+  // }
 }

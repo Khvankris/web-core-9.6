@@ -1,6 +1,33 @@
 import '../scss/style.scss'
+// import Swiper from 'swiper'
+// import { Pagination } from 'swiper/modules'
+// import 'swiper/css'
+// import 'swiper/css/pagination'
 
-console.log('It works!')
+// if (window.matchMedia('(max-width: 767px)').matches) {
+//   new Swiper('.brands__swiper', {
+//     modules: [Pagination],
+//     slidesPerView: 'auto',
+//     spaceBetween: 16,
+//     pagination: {
+//       el: '.swiper-pagination',
+//       clickable: true
+//     }
+//   })
+// }
+const sidebar = document.querySelector('.sidebar')
+const page = document.querySelector('.page')
+const burgercancel = document.querySelector('.burger-cancel')
+const burger = document.querySelector('.navigation__icon--burger')
+
+burger.addEventListener('click', function () {
+  sidebar.classList.add('open')
+  page.classList.add('none')
+})
+burgercancel.addEventListener('click', function () {
+  sidebar.classList.remove('open')
+  page.classList.remove('none')
+})
 
 // Service section
 const paragraph = document.querySelector('.service__paragraph')
