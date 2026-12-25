@@ -6,48 +6,64 @@
 
 .navigation {
   display: flex;
+  align-items: center;
   background-color: $primary-color;
   height: 88px;
-  padding: 24px;
-  gap: 10px;
-  border-bottom: 0.5px solid $accent;
+  padding: $title-padding;
+  gap: 20px;
+  border-bottom: $border-line;
   justify-content: space-between;
+
   &__menu {
     display: flex;
     align-items: center;
     gap: 20px;
   }
-  &__menu__burger {
-    justify-content: flex-start;
-  }
   &__menu--hidden {
     display: none;
   }
-  &__menu--repair {
-    justify-content: flex-end;
-  }
   &__icon {
     list-style: none;
+  }
+  &__menu--repair::before {
+    @include divider;
   }
 }
 
 @media (min-width: 768px) and (max-width: 1119px) {
   .navigation {
+    &__icon--burger {
+      order: -1;
+    }
+    &__menu--burger::after {
+      @include divider;
+      order: -1;
+    }
     &__menu--hidden {
       display: flex;
-      justify-content: flex-end;
-      padding: 0 15px;
+      margin-left: auto;
     }
   }
 }
 
 @media (min-width: 1120px) {
   .navigation {
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+    justify-content: flex-end;
+
+    &__menu--burger {
+      display: none;
+    }
     &__menu--repair {
-      z-index: 1;
+      z-index: 100;
+    }
+    &__menu--repair::before {
+      display: none;
     }
     &__icon--repair,
-    .navigation__icon--check {
+    &__icon--check {
       display: flex;
       align-items: center;
       gap: 10px;

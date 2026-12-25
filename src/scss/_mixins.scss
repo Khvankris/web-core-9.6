@@ -9,7 +9,6 @@
     padding: 0;
   }
 }
-
 @mixin highlight {
   content: '';
   background-color: $accent;
@@ -17,9 +16,32 @@
   border-radius: 0 10px 10px 0;
   margin-right: 20px;
 }
-
+@mixin divider {
+  content: '';
+  width: 2px;
+  height: 32px;
+  background-color: $border-color;
+  border-radius: 1px;
+}
 @mixin flex-column {
   display: flex;
   flex-direction: column;
   gap: 30px;
+}
+@mixin title-styles {
+  display: flex;
+  align-items: center;
+  color: $title-text;
+  font-weight: 400;
+  padding: $title-padding;
+  background: $heading-bg;
+  border-top: $border-line;
+  height: 56px;
+}
+@mixin btn-style {
+  align-items: center;
+  padding: $primary-padding;
+  gap: 10px;
+  font-weight: 500;
+  margin: 15px 0;
 }

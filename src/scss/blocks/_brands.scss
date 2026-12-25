@@ -6,17 +6,13 @@
 .brands {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 20px;
 
   &__title {
-    color: $title-text;
-    font-weight: 400;
-    padding: 16px;
-    background: $heading-bg;
-    border-top: 0.5px solid $accent;
+    @include title-styles;
   }
   &__swiper {
-    padding: 0 24px;
+    padding: $primary-padding;
     width: 100%;
     min-height: 154px;
   }
@@ -36,10 +32,7 @@
   }
   &__button {
     display: none;
-    align-items: center;
-    padding: 0 16px 34px 16px;
-    gap: 10px;
-    font-weight: 500;
+    @include btn-style;
   }
 }
 .swiper-pagination {
@@ -94,7 +87,7 @@
       min-width: 0;
       width: 240px;
     }
-    &__slide:nth-child(n + 7) {
+    &__slide:nth-child(n + 9) {
       display: none;
     }
     &__slide.show {

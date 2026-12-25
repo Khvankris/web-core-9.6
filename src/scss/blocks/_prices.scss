@@ -1,0 +1,17 @@
+@use '../mixins' as *;
+@use '../variables' as *;
+@use '../fonts';
+@include reset;
+
+.prices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  
+  &__title {
+    @include title-styles;
+  }
+  &__swiper{
+    padding: $primary-padding;
+  }
+}
