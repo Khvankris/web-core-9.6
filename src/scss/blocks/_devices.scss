@@ -31,7 +31,7 @@
     }
   }
   &__button {
-    display: flex;
+    display: none;
     @include btn-style;
   }
 }

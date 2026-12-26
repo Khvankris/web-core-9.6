@@ -13,7 +13,37 @@
     padding: $primary-padding;
   }
   &__wrapper {
+    overflow: auto;
     display: flex;
+  }
+  &__slide {
+    @include slide-style;
+    min-width: 260px;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  &__list {
+    display: flex;
+    flex-direction: column;
+    &--name::before {
+      content: 'Ремонтные услуги';
+      color: $title-text;
+    }
+    &--pay::before {
+      content: 'Цена';
+      color: $title-text;
+    }
+    &--time::before {
+      content: 'Срок';
+      color: $title-text;
+    }
+    &--button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
   }
   &__info {
     padding: $primary-padding;
@@ -29,11 +59,68 @@
     }
   }
 }
-
 @media (min-width: 768px) and (max-width: 1119px) {
-
+  .prices {
+    &__wrapper {
+      flex-direction: column;
+    }
+    &__slide {
+      width: 100%;
+      height: 70px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+    &__list {
+      &--name::before {
+        display: none;
+      }
+      &--pay::before {
+        display: none;
+      }
+      &--time::before {
+        display: none;
+      }
+      &--button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+    }
+  }
 }
 
 @media (min-width: 1120px) {
-
+  .prices {
+    &__wrapper {
+      flex-direction: column;
+    }
+    &__slide {
+      width: 100%;
+      height: 70px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+    &__list {
+      &--name::before {
+        display: none;
+      }
+      &--pay::before {
+        display: none;
+      }
+      &--time::before {
+        display: none;
+      }
+      &--button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+    }
+  }
 }
