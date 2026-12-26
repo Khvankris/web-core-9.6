@@ -5,19 +5,21 @@
 @include reset;
 
 .sidebar {
-  width: 320px;
-  background: $primary-color;
-  // box-shadow: 16px 0px 52px #0e185033;
   display: none;
-  flex-direction: column;
-  gap: 30px;
-  flex-shrink: 0;
-  padding: 0 24px;
+  height: 100vh;
 
   &.open {
+    display: block;
+  }
+  &__content {
     display: flex;
-    width: auto;
+    flex-direction: column;
+    gap: 30px;
+    width: 360px;
+    padding: $primary-padding;
     height: 100vh;
+    background-color: $primary-color;
+    box-shadow: 16px 0px 52px #0e185033;
   }
   &__header {
     display: flex;
@@ -26,7 +28,7 @@
     height: 88px;
   }
   &__icon--right {
-    margin-left: 100px;
+    margin-left: auto;
   }
   &__nav {
     flex: 1;
@@ -77,5 +79,45 @@
   }
   &__icon:hover {
     filter: grayscale(100%);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1119px) {
+  .sidebar {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    &.open {
+      display: block;
+    }
+    &__backdrop {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background-color: $primary-color;
+      opacity: 0.93;
+    }
+    &__content {
+      width: 320px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 16px 0px 52px #0e185033;
+    }
+  }
+}
+
+@media (min-width: 1120px) {
+  .sidebar {
+    display: block;
+
+    &__content {
+      width: 320px;
+      box-shadow: none;
+    }
+  }
+  .burger-cancel {
+    display: none;
   }
 }

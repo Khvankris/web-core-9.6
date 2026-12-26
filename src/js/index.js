@@ -15,6 +15,8 @@ import '../scss/style.scss'
 //     }
 //   })
 // }
+
+
 const sidebar = document.querySelector('.sidebar')
 const page = document.querySelector('.page')
 const burgercancel = document.querySelector('.burger-cancel')
@@ -28,6 +30,8 @@ burgercancel.addEventListener('click', function () {
   sidebar.classList.remove('open')
   page.classList.remove('none')
 })
+
+
 
 // Service section
 const paragraph = document.querySelector('.service__paragraph')
