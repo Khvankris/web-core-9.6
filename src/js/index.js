@@ -16,28 +16,26 @@ import '../scss/style.scss'
 //   })
 // }
 
-
+// Sidebar
 const sidebar = document.querySelector('.sidebar')
 const page = document.querySelector('.page')
-const burgercancel = document.querySelector('.burger-cancel')
+const burgerCancel = document.querySelector('.burger-cancel')
 const burger = document.querySelector('.navigation__icon--burger')
 
 burger.addEventListener('click', function () {
   sidebar.classList.add('open')
   page.classList.add('none')
 })
-burgercancel.addEventListener('click', function () {
+burgerCancel.addEventListener('click', function () {
   sidebar.classList.remove('open')
   page.classList.remove('none')
 })
 
-
-
 // Service section
 const paragraph = document.querySelector('.service__paragraph')
 const serviceButton = document.querySelector('.service__button')
-const servicetext = document.querySelector('.service__button-text')
-const servicearrow = document.querySelector('.service__button-arrow')
+const serviceText = document.querySelector('.service__button-text')
+const serviceArrow = document.querySelector('.service__button-arrow')
 
 serviceButton.addEventListener('click', function () {
   paragraph.classList.toggle('service__paragraph--full')
@@ -45,32 +43,54 @@ serviceButton.addEventListener('click', function () {
   const isFull = paragraph.classList.contains('service__paragraph--full')
 
   if (isFull) {
-    servicetext.textContent = 'Скрыть'
-    servicearrow.classList.add('active')
+    serviceText.textContent = 'Скрыть'
+    serviceArrow.classList.add('active')
   } else {
-    servicetext.textContent = 'Читать далее'
-    servicearrow.classList.remove('active')
+    serviceText.textContent = 'Читать далее'
+    serviceArrow.classList.remove('active')
   }
 })
 
 // Brands section
-const card = document.querySelectorAll('.brands__slide')
-const button = document.querySelector('.brands__button')
-const text = document.querySelector('.brands__button-text')
-const arrow = document.querySelector('.brands__button-arrow')
+const brandsCard = document.querySelectorAll('.brands__slide')
+const brandsButton = document.querySelector('.brands__button')
+const brandsText = document.querySelector('.brands__button-text')
+const brandsArrow = document.querySelector('.brands__button-arrow')
 
-button.addEventListener('click', function () {
-  card.forEach((item) => {
+brandsButton.addEventListener('click', function () {
+  brandsCard.forEach((item) => {
     item.classList.toggle('show')
   })
 
-  const isShown = card[0].classList.contains('show')
+  const isShown = brandsCard[0].classList.contains('show')
 
   if (isShown) {
-    text.textContent = 'Скрыть'
-    arrow.classList.add('active')
+    brandsText.textContent = 'Скрыть'
+    brandsArrow.classList.add('active')
   } else {
-    text.textContent = 'Показать все'
-    arrow.classList.remove('active')
+    brandsText.textContent = 'Показать все'
+    brandsArrow.classList.remove('active')
+  }
+})
+
+// Devices section
+const devicesCard = document.querySelectorAll('.devices__slide')
+const devicesButton = document.querySelector('.devices__button')
+const devicesText = document.querySelector('.devices__button-text')
+const devicesArrow = document.querySelector('.devices__button-arrow')
+
+devicesButton.addEventListener('click', function () {
+  devicesCard.forEach((item) => {
+    item.classList.toggle('show')
+  })
+
+  const isShown = devicesCard[0].classList.contains('show')
+
+  if (isShown) {
+    devicesText.textContent = 'Скрыть'
+    devicesArrow.classList.add('active')
+  } else {
+    devicesText.textContent = 'Показать все'
+    devicesArrow.classList.remove('active')
   }
 })

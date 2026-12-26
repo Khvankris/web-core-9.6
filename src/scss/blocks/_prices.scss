@@ -4,14 +4,36 @@
 @include reset;
 
 .prices {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  
+  @include flex-column;
+
   &__title {
     @include title-styles;
   }
-  &__swiper{
+  &__swiper {
     padding: $primary-padding;
   }
+  &__wrapper {
+    display: flex;
+  }
+  &__info {
+    padding: $primary-padding;
+    max-width: 600px;
+  }
+  &__button {
+    padding: $primary-padding;
+    font-weight: 500;
+
+    &--arrow {
+      color: $style-color;
+      font-weight: 500;
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1119px) {
+
+}
+
+@media (min-width: 1120px) {
+
 }

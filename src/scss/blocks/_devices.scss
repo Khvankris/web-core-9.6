@@ -4,18 +4,96 @@
 @include reset;
 
 .devices {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  @include flex-column;
 
   &__title {
     @include title-styles;
   }
-  &__swiper{
+  &__swiper {
     padding: $primary-padding;
   }
-  &__button{
+  &__wrapper {
+    display: flex;
+    overflow: auto;
+  }
+  &__slide {
+    @include slide-style;
+    display: flex;
+    justify-content: space-between;
+    height: 160px;
+    min-width: 240px;
+    color: black;
+    text-decoration: none;
+    font-weight: 500;
+
+    & span {
+      align-self: flex-end;
+    }
+  }
+  &__button {
     display: flex;
     @include btn-style;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1439px) {
+  .devices {
+    &__wrapper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      @include grid-style;
+    }
+    &__slide {
+      min-width: 0;
+      width: 224px;
+
+      &:nth-child(n + 4) {
+        display: none;
+      }
+      &.show {
+        display: flex;
+      }
+    }
+    &__button {
+      display: flex;
+    }
+    &__button-arrow {
+      transition: transform 0.2s ease;
+
+      &.active {
+        transform: rotate(180deg);
+      }
+    }
+  }
+}
+
+@media (min-width: 1440px) {
+  .devices {
+    &__wrapper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      @include grid-style;
+    }
+    &__slide {
+      min-width: 0;
+      width: 240px;
+
+      &:nth-child(n + 5) {
+        display: none;
+      }
+      &.show {
+        display: flex;
+      }
+    }
+    &__button {
+      display: flex;
+    }
+    &__button-arrow {
+      transition: transform 0.2s ease;
+
+      &.active {
+        transform: rotate(180deg);
+      }
+    }
   }
 }

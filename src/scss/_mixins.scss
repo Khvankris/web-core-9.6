@@ -33,7 +33,7 @@
   align-items: center;
   color: $title-text;
   font-weight: 400;
-  padding: $title-padding;
+  padding: $primary-padding;
   background: $heading-bg;
   border-top: $border-line;
   height: 56px;
@@ -44,4 +44,15 @@
   gap: 10px;
   font-weight: 500;
   margin: 15px 0;
+}
+@mixin slide-style {
+  background: $primary-color;
+  border: 1px solid $border-color;
+  border-radius: 6px;
+  padding: $slide-padding;
+}
+@mixin grid-style {
+  justify-items: center;
+  align-items: center;
+  gap: 15px;
 }
