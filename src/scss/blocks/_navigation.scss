@@ -48,30 +48,6 @@
 
 @media (min-width: 1120px) {
   .navigation {
-    position: absolute;
-    z-index: -1;
-    justify-content: flex-end;
-
-    &__menu--burger {
-      display: none;
-    }
-    &__menu--repair {
-      z-index: 100;
-    }
-    &__menu--repair::before {
-      display: none;
-    }
-    &__icon--repair,
-    &__icon--check {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    &__icon--repair::before {
-      content: 'Оставить заявку';
-    }
-    &__icon--check::before {
-      content: 'Статус ремонта';
-    }
+    display: none;
   }
 }
