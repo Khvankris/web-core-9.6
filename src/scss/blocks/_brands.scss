@@ -9,54 +9,24 @@
   &__title {
     @include title-styles;
   }
-  &__swiper {
+  & .brands__swiper {
     padding: $primary-padding;
     width: 100%;
-    min-height: 154px;
+    min-height: 110px;
   }
-  &__wrapper {
-    display: flex;
-    overflow: auto;
-  }
-  &__slide {
+  & .brands__slide {
     @include slide-style;
     display: flex;
     align-items: center;
     justify-content: space-between;
     height: 72px;
-    min-width: 240px;
+    width: 240px;
   }
   &__button {
     display: none;
     @include btn-style;
-  }
-}
-// .swiper-pagination {
-//   padding-bottom: 20px;
-// }
 
-@media (min-width: 768px) and (max-width: 1439px) {
-  .brands {
-    &__wrapper {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      @include grid-style;
-    }
-    &__slide {
-      min-width: 0;
-      width: 224px;
-
-      &:nth-child(n + 7) {
-        display: none;
-      }
-      &.show {
-        display: flex;
-      }
-    }
-    &__button {
-      display: flex;
-    }
-    &__button-arrow {
+    &-arrow {
       transition: transform 0.2s ease;
 
       &.active {
@@ -64,41 +34,54 @@
       }
     }
   }
-  // .swiper-pagination {
-  //   display: none;
-  // }
+}
+
+@media (min-width: 768px) and (max-width: 1439px) {
+  .brands {
+    &__swiper:not(.swiper-initialized) {
+      .brands__wrapper {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        @include grid-style;
+      }
+      .brands__slide {
+        width: 224px;
+
+        &:nth-child(n + 7) {
+          display: none;
+        }
+        &.show {
+          display: flex;
+        }
+      }
+    }
+    &__button {
+      display: flex;
+    }
+  }
 }
 
 @media (min-width: 1440px) {
   .brands {
-    &__wrapper {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      @include grid-style;
-    }
-    &__slide {
-      min-width: 0;
-      width: 240px;
-
-      &:nth-child(n + 9) {
-        display: none;
+    &__swiper:not(.swiper-initialized) {
+      .brands__wrapper {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        @include grid-style;
       }
-      &.show {
-        display: flex;
+      .brands__slide {
+        width: 240px;
+
+        &:nth-child(n + 9) {
+          display: none;
+        }
+        &.show {
+          display: flex;
+        }
       }
     }
     &__button {
       display: flex;
     }
-    &__button-arrow {
-      transition: transform 0.2s ease;
-
-      &.active {
-        transform: rotate(180deg);
-      }
-    }
   }
-  // .swiper-pagination {
-  //   display: none;
-  // }
 }

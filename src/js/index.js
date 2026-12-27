@@ -1,48 +1,72 @@
 import '../scss/style.scss'
-// import Swiper from 'swiper'
-// import { Pagination } from 'swiper/modules'
-// import 'swiper/css'
-// import 'swiper/css/pagination'
+import Swiper from 'swiper'
+import { Pagination } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/pagination'
 
-// if (window.matchMedia('(max-width: 767px)').matches) {
-//   new Swiper('.brands__swiper', {
-//     modules: [Pagination],
-//     slidesPerView: 'auto',
-//     spaceBetween: 16,
-//     pagination: {
-//       el: '.swiper-pagination',
-//       clickable: true
-//     }
-//   })
-// }
+let brandsSwiper
+let devicesSwiper
+let pricesSwiper
 
-// let swiper;
+function initSwiper() {
+  if (window.innerWidth <= 767) {
+    if (!brandsSwiper) {
+      brandsSwiper = new Swiper('.brands__swiper', {
+        modules: [Pagination],
+        direction: 'horizontal',
+        slidesPerView: 'auto',
+        spaceBetween: 15,
+        pagination: {
+          el: '.brands__swiper .swiper-pagination',
+          clickable: true
+        }
+      })
+    }
+    if (!devicesSwiper) {
+      devicesSwiper = new Swiper('.devices__swiper', {
+        modules: [Pagination],
+        direction: 'horizontal',
+        slidesPerView: 'auto',
+        spaceBetween: 15,
+        pagination: {
+          el: '.devices__swiper .swiper-pagination',
+          clickable: true
+        }
+      })
+    }
+    if (!pricesSwiper) {
+      pricesSwiper = new Swiper('.prices__swiper', {
+        modules: [Pagination],
+        direction: 'horizontal',
+        slidesPerView: 'auto',
+        spaceBetween: 15,
+        pagination: {
+          el: '.prices__swiper .swiper-pagination',
+          clickable: true
+        }
+      })
+    }
+  } else {
+    if (brandsSwiper) {
+      brandsSwiper.destroy(true, true)
+      brandsSwiper = null
+    }
 
-// function initSwiper() {
-//   if (window.innerWidth <= 767) {
-//     if (!swiper) {
-//       swiper = new Swiper(".swiper", {
-//         modules: [Pagination],
-//         direction: "horizontal",
-//         slidesPerView: 3,
-//         spaceBetween: 15,
-//         pagination: {
-//           el: ".swiper-pagination",
-//           clickable: true,
-//         },
-//       });
-//     }
-//   } else {
-//     if (swiper) {
-//       swiper.destroy(true, true);
-//       swiper = undefined;
-//     }
-//   }
-// }
+    if (devicesSwiper) {
+      devicesSwiper.destroy(true, true)
+      devicesSwiper = null
+    }
 
-// initSwiper();
+    if (pricesSwiper) {
+      pricesSwiper.destroy(true, true)
+      pricesSwiper = null
+    }
+  }
+}
 
-// window.addEventListener("resize", initSwiper);
+initSwiper()
+
+window.addEventListener('resize', initSwiper)
 
 // Sidebar
 const sidebar = document.querySelector('.sidebar')

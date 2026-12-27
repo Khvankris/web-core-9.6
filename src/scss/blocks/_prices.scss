@@ -9,16 +9,14 @@
   &__title {
     @include title-styles;
   }
-  &__swiper {
+  & .prices__swiper {
     padding: $primary-padding;
+    width: 100%;
+    min-height: 240px;
   }
-  &__wrapper {
-    overflow: auto;
-    display: flex;
-  }
-  &__slide {
+  & .prices__slide {
     @include slide-style;
-    min-width: 260px;
+    width: 260px;
     height: 200px;
     display: flex;
     flex-direction: column;
@@ -56,7 +54,7 @@
     padding: $primary-padding;
     font-weight: 500;
 
-    &--arrow {
+    &-arrow {
       color: $style-color;
       font-weight: 500;
     }
@@ -67,68 +65,7 @@
   display: none;
 }
 
-@media (min-width: 768px) and (max-width: 1119px) {
-  .prices {
-    display: none;
-  }
-
-  .prices-2 {
-    @include flex-column;
-
-    &__title {
-      @include title-styles;
-    }
-    &__wrapper {
-      padding: $primary-padding;
-    }
-    &__table {
-      border-collapse: collapse;
-      width: 100%;
-
-      & th {
-        font-weight: 500;
-        padding: 15px;
-        text-align: left;
-        color: $title-text;
-      }
-      & td {
-        padding: 15px;
-        text-align: left;
-        background: $primary-color;
-
-        &:first-child {
-          width: 45%;
-        }
-      }
-      & .btn {
-        text-align: right;
-      }
-      & tr {
-        border-bottom: 1px solid $border-color;
-
-        &:last-child {
-          border-bottom: none;
-        }
-      }
-    }
-
-    &__info {
-      padding: $primary-padding;
-      max-width: 600px;
-    }
-    &__button {
-      padding: $primary-padding;
-      font-weight: 500;
-
-      &--arrow {
-        color: $style-color;
-        font-weight: 500;
-      }
-    }
-  }
-}
-
-@media (min-width: 1120px) {
+@media (min-width: 768px) {
   .prices {
     display: none;
   }
