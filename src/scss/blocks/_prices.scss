@@ -62,33 +62,56 @@
   }
 }
 @media (min-width: 768px) and (max-width: 1119px) {
-  .prices {
-    &__wrapper {
-      flex-direction: column;
+  // .prices {
+  //   &__wrapper {
+  //     flex-direction: column;
+  //   }
+  //   &__slide {
+  //     width: 100%;
+  //     height: 70px;
+  //     display: flex;
+  //     flex-direction: row;
+  //     align-items: center;
+  //     justify-content: space-between;
+  //   }
+  //   &__list {
+  //     &--name::before {
+  //       display: none;
+  //     }
+  //     &--pay::before {
+  //       display: none;
+  //     }
+  //     &--time::before {
+  //       display: none;
+  //     }
+  //     &--button {
+  //       display: flex;
+  //       align-items: center;
+  //       justify-content: space-between;
+  //       gap: 20px;
+  //     }
+  //   }
+  // }
+  .prices-2 {
+    @include flex-column;
+
+    &__title {
+      @include title-styles;
     }
-    &__slide {
-      width: 100%;
-      height: 70px;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
+    &__swiper {
+      padding: $primary-padding;
     }
-    &__list {
-      &--name::before {
-        display: none;
-      }
-      &--pay::before {
-        display: none;
-      }
-      &--time::before {
-        display: none;
-      }
-      &--button {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
+    &__info {
+      padding: $primary-padding;
+      max-width: 600px;
+    }
+    &__button {
+      padding: $primary-padding;
+      font-weight: 500;
+
+      &--arrow {
+        color: $style-color;
+        font-weight: 500;
       }
     }
   }

@@ -16,6 +16,34 @@ import '../scss/style.scss'
 //   })
 // }
 
+// let swiper;
+
+// function initSwiper() {
+//   if (window.innerWidth <= 767) {
+//     if (!swiper) {
+//       swiper = new Swiper(".swiper", {
+//         modules: [Pagination],
+//         direction: "horizontal",
+//         slidesPerView: 3,
+//         spaceBetween: 15,
+//         pagination: {
+//           el: ".swiper-pagination",
+//           clickable: true,
+//         },
+//       });
+//     }
+//   } else {
+//     if (swiper) {
+//       swiper.destroy(true, true);
+//       swiper = undefined;
+//     }
+//   }
+// }
+
+// initSwiper();
+
+// window.addEventListener("resize", initSwiper);
+
 // Sidebar
 const sidebar = document.querySelector('.sidebar')
 const page = document.querySelector('.page')
