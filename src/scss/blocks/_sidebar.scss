@@ -26,12 +26,10 @@
     align-items: center;
     gap: 20px;
     height: 88px;
+    padding: 15px 0;
   }
   &__icon--right {
     margin-left: auto;
-  }
-  &__nav {
-    flex: 1;
   }
   &__list {
     @include flex-column;
@@ -42,22 +40,22 @@
     list-style: none;
     transition: all 0.8s ease;
     height: 32px;
+
+    &:hover::before {
+      @include highlight;
+      height: 32px;
+      margin-left: -24px;
+    }
+    & a {
+      text-decoration: none;
+      color: black;
+      &:hover {
+        color: $title-text;
+        font-weight: 500;
+      }
+    }
   }
-  &__item a {
-    text-decoration: none;
-    color: black;
-  }
-  &__item:hover::before {
-    @include highlight;
-    height: 32px;
-    margin-left: -24px;
-    color: $title-text;
-    font-weight: 500;
-  }
-  &__item a:hover {
-    color: $title-text;
-    font-weight: 500;
-  }
+
   &__contacts {
     display: flex;
     flex-direction: column;
@@ -76,9 +74,9 @@
   }
   &__icon {
     transition: filter 0.5s ease;
-  }
-  &__icon:hover {
-    filter: grayscale(100%);
+    &:hover {
+      filter: grayscale(100%);
+    }
   }
 }
 
